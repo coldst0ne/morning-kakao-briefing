@@ -1,0 +1,72 @@
+name: Morning Kakao Briefing
+
+on:
+  schedule:
+    # UTC 20:30 = 한국 시간(KST) 매일 오전 05:30
+    - cron: '30 20 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: morning-kakao-briefing
+  cancel-in-progress: false
+
+jobs:
+  briefing:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Generate morning briefing
+        env:
+          WEATHER_LOCATION_NAME: '양산'
+          WEATHER_LAT: '35.3386'
+          WEATHER_LON: '129.0386'
+        run: python scripts/generate_briefing.py
+
+      - name: Commit & push report to GitHub Pages (docs/)
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add docs/
+          if git diff --cached --quiet; then
+            echo "No changes to docs/"
+          else
+            git commit -m "chore: update morning briefing $(TZ=Asia/Seoul date +%Y-%m-%d)"
+            git push
+          fi
+
+      - name: Send KakaoTalk summary
+        id: kakao
+        env:
+          KAKAO_REST_API_KEY: ${{ secrets.KAKAO_REST_API_KEY }}
+          KAKAO_REFRESH_TOKEN: ${{ secrets.KAKAO_REFRESH_TOKEN }}
+          KAKAO_CLIENT_SECRET: ${{ secrets.KAKAO_CLIENT_SECRET }}
+          REPORT_URL: https://${{ github.repository_owner }}.github.io/${{ github.event.repository.name }}/
+          ROTATED_TOKEN_FILE: ${{ runner.temp }}/kakao_refresh_token.txt
+        run: python scripts/send_kakao.py
+
+      - name: Auto-update rotated KAKAO_REFRESH_TOKEN secret
+        if: always()
+        env:
+          GH_TOKEN: ${{ secrets.GH_PAT }}
+          ROTATED_FILE: ${{ runner.temp }}/kakao_refresh_token.txt
+        run: |
+          if [ -s "$ROTATED_FILE" ]; then
+            if [ -n "$GH_TOKEN" ]; then
+              gh secret set KAKAO_REFRESH_TOKEN < "$ROTATED_FILE"
+              echo "Updated KAKAO_REFRESH_TOKEN secret automatically."
+            else
+              echo "::warning::Kakao issued a new refresh_token, but GH_PAT secret is not set. Please re-issue KAKAO_REFRESH_TOKEN before the old one expires."
+            fi
+          fi
+          rm -f "$ROTATED_FILE"

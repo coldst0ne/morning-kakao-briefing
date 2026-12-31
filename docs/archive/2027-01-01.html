@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>2027년 01월 01일 (금) 아침 브리핑</title>
+  <style>
+    :root {
+      --bg: #f4f6f9;
+      --card: #ffffff;
+      --text: #18202c;
+      --muted: #5d6a7e;
+      --border: #e5e9f0;
+      --accent: #2563eb;
+      --up: #d93025;
+      --down: #1a73e8;
+      --chip-bg: #eef2f7;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #0f141c;
+        --card: #18202c;
+        --text: #eef2f7;
+        --muted: #9aa7ba;
+        --border: #2a3444;
+        --accent: #60a5fa;
+        --up: #ff6b6b;
+        --down: #64b5f6;
+        --chip-bg: #232d3d;
+      }
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      padding: 16px 12px 40px;
+      background: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Pretendard", "Noto Sans KR", sans-serif;
+      line-height: 1.5;
+    }
+    .wrap {
+      max-width: 680px;
+      margin: 0 auto;
+    }
+    header {
+      padding: 8px 4px 16px;
+    }
+    header .eyebrow {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--accent);
+      letter-spacing: 0.04em;
+    }
+    header h1 {
+      margin: 4px 0 4px;
+      font-size: 24px;
+      letter-spacing: -0.02em;
+    }
+    header .meta {
+      font-size: 12px;
+      color: var(--muted);
+    }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 16px;
+      margin-bottom: 12px;
+    }
+    h2 {
+      margin: 0 0 12px;
+      font-size: 16px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .subhead {
+      margin: 14px 0 8px;
+      font-size: 13px;
+      color: var(--muted);
+      font-weight: 600;
+    }
+    .card > .subhead:first-of-type {
+      margin-top: 2px;
+    }
+    .weather-main {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      margin-bottom: 14px;
+    }
+    .weather-icon {
+      font-size: 42px;
+      line-height: 1;
+    }
+    .weather-temp {
+      font-size: 26px;
+      font-weight: 800;
+    }
+    .weather-desc {
+      font-size: 15px;
+      font-weight: 600;
+      color: var(--muted);
+      margin-left: 4px;
+    }
+    .weather-sub {
+      font-size: 13px;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+    .weather-metrics {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 6px;
+      text-align: center;
+      background: var(--chip-bg);
+      padding: 10px 6px;
+      border-radius: 10px;
+    }
+    .weather-metrics span {
+      display: block;
+      font-size: 11px;
+      color: var(--muted);
+    }
+    .weather-metrics strong {
+      display: block;
+      font-size: 13px;
+      margin-top: 2px;
+    }
+    .quote-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
+    }
+    .quote-tile {
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 12px;
+    }
+    .q-name {
+      font-size: 12px;
+      color: var(--muted);
+      margin-bottom: 4px;
+    }
+    .q-date {
+      font-size: 11px;
+      opacity: 0.75;
+    }
+    .q-price {
+      font-size: 17px;
+      font-weight: 700;
+    }
+    .q-chg {
+      font-size: 13px;
+      font-weight: 600;
+      margin-top: 2px;
+    }
+    .up { color: var(--up); }
+    .down { color: var(--down); }
+    .flat { color: var(--muted); }
+    .news-list, .trend-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+    .news-list li {
+      padding: 9px 0;
+      border-bottom: 1px solid var(--border);
+      font-size: 14px;
+    }
+    .news-list li:last-child, .trend-list li:last-child {
+      border-bottom: none;
+      padding-bottom: 2px;
+    }
+    a {
+      color: var(--text);
+      text-decoration: none;
+    }
+    a:hover {
+      color: var(--accent);
+      text-decoration: underline;
+    }
+    .badge {
+      display: inline-block;
+      margin-left: 6px;
+      padding: 1px 6px;
+      font-size: 11px;
+      color: var(--muted);
+      background: var(--chip-bg);
+      border-radius: 999px;
+      vertical-align: middle;
+    }
+    .hn-meta {
+      font-size: 12px;
+      color: var(--muted);
+    }
+    .trend-item {
+      display: flex;
+      gap: 10px;
+      padding: 8px 0;
+      border-bottom: 1px solid var(--border);
+      align-items: flex-start;
+    }
+    .rank {
+      width: 22px;
+      height: 22px;
+      border-radius: 6px;
+      background: var(--chip-bg);
+      color: var(--accent);
+      font-size: 12px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      margin-top: 1px;
+    }
+    .trend-body { flex: 1; min-width: 0; }
+    .trend-head { font-size: 14px; font-weight: 600; }
+    .traffic {
+      margin-left: 6px;
+      font-size: 11px;
+      font-weight: 500;
+      color: var(--muted);
+    }
+    .trend-sub {
+      font-size: 12px;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+    .empty {
+      font-size: 13px;
+      color: var(--muted);
+      margin: 4px 0;
+    }
+    .note {
+      font-size: 11px;
+      color: var(--muted);
+      margin: -6px 0 10px;
+    }
+    .archive-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    .archive-chip {
+      font-size: 12px;
+      padding: 5px 10px;
+      border-radius: 999px;
+      background: var(--chip-bg);
+      color: var(--text);
+    }
+    footer {
+      text-align: center;
+      font-size: 11px;
+      color: var(--muted);
+      margin-top: 18px;
+    }
+    @media (max-width: 420px) {
+      .weather-metrics { grid-template-columns: repeat(3, 1fr); }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div class="eyebrow">MORNING BRIEFING</div>
+      <h1>2027년 01월 01일 (금)</h1>
+      <div class="meta">생성 시각: 2027-01-01 06:07 KST · 지역: 양산</div>
+    </header>
+
+    <section class="card">
+      <h2>🌤️ 양산 날씨</h2>
+      
+        <div class="weather-main">
+          <div class="weather-icon">☀️</div>
+          <div>
+            <div class="weather-temp">-6°C <span class="weather-desc">맑음</span></div>
+            <div class="weather-sub">오늘 맑음 · 최저 -8° / 최고 2° · 체감 -12°</div>
+          </div>
+        </div>
+        <div class="weather-metrics">
+          <div><span>강수확률</span><strong>0%</strong></div>
+          <div><span>습도</span><strong>64%</strong></div>
+          <div><span>바람</span><strong>19.9 m/s</strong></div>
+          <div><span>미세먼지</span><strong>좋음</strong></div>
+          <div><span>초미세</span><strong>좋음</strong></div>
+        </div>
+        
+    </section>
+
+    <section class="card">
+      <h2>📈 주식시장 시황</h2>
+      <p class="note">Yahoo Finance 기준 최근 거래일 종가 (괄호 안은 기준 날짜)</p>
+      <h3 class="subhead">국내 증시</h3><div class="quote-grid"><div class="quote-tile"><div class="q-name">코스피 <span class="q-date">12/30</span></div><div class="q-price">5,177.80</div><div class="q-chg down">▼ 1.16%</div></div><div class="quote-tile"><div class="q-name">코스닥 <span class="q-date">12/30</span></div><div class="q-price">779.11</div><div class="q-chg up">▲ 2.27%</div></div></div>
+<h3 class="subhead">미국 증시</h3><div class="quote-grid"><div class="quote-tile"><div class="q-name">S&amp;P 500 <span class="q-date">01/01</span></div><div class="q-price">7,265.61</div><div class="q-chg down">▼ 0.90%</div></div><div class="quote-tile"><div class="q-name">나스닥 <span class="q-date">01/01</span></div><div class="q-price">24,493.17</div><div class="q-chg down">▼ 0.96%</div></div><div class="quote-tile"><div class="q-name">다우존스 <span class="q-date">01/01</span></div><div class="q-price">49,520.78</div><div class="q-chg down">▼ 0.88%</div></div><div class="quote-tile"><div class="q-name">필라델피아 반도체 <span class="q-date">01/01</span></div><div class="q-price">9,339.92</div><div class="q-chg down">▼ 1.60%</div></div></div>
+<h3 class="subhead">환율 · 코인</h3><div class="quote-grid"><div class="quote-tile"><div class="q-name">원/달러 <span class="q-date">01/01</span></div><div class="q-price">1,330.5원</div><div class="q-chg down">▼ 0.01%</div></div><div class="quote-tile"><div class="q-name">비트코인 <span class="q-date">01/01</span></div><div class="q-price">$49,220</div><div class="q-chg down">▼ 1.44%</div></div></div>
+    </section>
+
+    <section class="card">
+      <h2>🤖 AI 뉴스</h2>
+      <h3 class="subhead">국내 AI</h3>
+      <ul class="news-list"><li><a href="https://news.google.com/rss/articles/CBMiVEFVX3lxTFA1OHJzZDdnWENVYWJIM0dIbU9VUW9DTDdYX29XTmpUM2NTc3pXMG5qSWVwTjZKcVB4NWc3dEc0RjVnSDd3dWY4cy0wMjMtN0dFMXgxNA?oc=5" target="_blank" rel="noopener noreferrer">&quot;2027년 어떨 것 같아?&quot; AI에 물었더니…‘18개 사건’ 예측</a><span class="badge">JTBC</span></li><li><a href="https://news.google.com/rss/articles/CBMiigFBVV95cUxNbVM3eUp1ZUwyZU1fRG56azZ5YWtaMl9aQTlvTlBZWVVuZ1RabmhqbzFkbEFhVW1NcDBSOUpqMmx5QVdHeFVVclFCMUk3MEdmSVdsWXpnMVJqNmZLbm9FaWh3bUZtS0hEVnp3Nm9Eck5BdjRjUUFBTjFnT2hJVVdmYXJXcEpkLWZaUEE?oc=5" target="_blank" rel="noopener noreferrer">AI가 목표 직업까지 가는 길 알려줘…고용24 &#x27;잡케어+&#x27; 개시</a><span class="badge">대한민국 정책브리핑</span></li><li><a href="https://news.google.com/rss/articles/CBMiakFVX3lxTE84NDAwYjB4c1g5Z01vR2RDZWEzZFRCS282X2Z1S19Zak95RjBUcXJZSFA3di1ab3NpWkxLOVFjQ25KY3MzTlRjNFY4Yy1lc25kREZfbGdoazdGcXBDNnZyZ2dJZE55ZlZPQkE?oc=5" target="_blank" rel="noopener noreferrer">[신년사] 배경훈 부총리 &quot;프론티어 AI 본격 착수...피지컬 AI 세계 1강 도전&quot;</a><span class="badge">AI타임스</span></li><li><a href="https://news.google.com/rss/articles/CBMibEFVX3lxTE9Va19FNkhsWFluX1NaaDRZR1FYRE5VZl84Q2hQeFhna3E4SjhKLTNKZVNONDd5WTBaaUJRTS1PMUE4N01SUFFpczNlNVdXZVpDU1BOLUZlTGp4bllPa1ZxQnN6SGFUUmxPQmtQYw?oc=5" target="_blank" rel="noopener noreferrer">오유경 식약처장 &quot;AI로 마약류 오남용 잡고 의료제품 허가기간 단축&quot;</a><span class="badge">약사공론</span></li><li><a href="https://news.google.com/rss/articles/CBMiY0FVX3lxTE1JdXVscFhzZzZJZlRmZ0tpXzFNMmdRaGxpZTZWN3VaZnBlenloNWJWLWxiM0NKV1ZxLU5UZC0xaE5hOG1wVnc1WDJ4a3p6M1JFZGIwUDZPMWRxVHp6NDA1X2FiZw?oc=5" target="_blank" rel="noopener noreferrer">[AGI 시대가 온다 ①] 인류 뛰어넘는 AI 등장할까</a><span class="badge">에너지경제신문</span></li><li><a href="https://news.google.com/rss/articles/CBMiW0FVX3lxTE12eEVDaWxYbjRjcmFsQmVQc2dadTU4Wm12dm55dWtqWEJYNlZiQTJjN3hLQTktNzB3ZEhabTROeU02UHV1cTZRSzhoTXpBM3lrUHA4V1FpSUxXaTjSAWBBVV95cUxNcm91ZGE5dmtrQmUydGloaGVMY09JWkdqT25YV09UU3JZMm1vYkdtM0d1SmRTVHlHMmFoUndMVkFxcHU2T1BpUjg3dWdCUlQxamZlVTVGS2ZRdzdmSXh5Qmg?oc=5" target="_blank" rel="noopener noreferrer">[신년사] 배경훈 &quot;한국, 세계적 AI 강국 확고히 자리매김하게 할 것&quot;</a><span class="badge">연합뉴스</span></li></ul>
+      <h3 class="subhead">글로벌 AI</h3>
+      <ul class="news-list"><li><a href="https://news.google.com/rss/articles/CBMitgFBVV95cUxPWTlJXzd0OWRZRHEtcGE5V0w0ajdfOTVGRjVucW1iQ2hBdDFocE5CVFJuNnBuVi1tWWsyRVRSM1N6cEUwX2d4SnduNW5adFdWQlFHQ3FNYllETTJ3S0ZGeTdSakNYbkxBbkg0YW9lTDNIZGZmRGQxbXVXM3RsTldXejdqdWp6NU9iNExMaXJfUDNTX1RlVlpZeEdKS0ZMbmlXVTdFVmt4QVdzWEZMUFhnZTg0Mk5xQQ?oc=5" target="_blank" rel="noopener noreferrer">AI encryption fears grow as Google investigates Gemini code theft</a><span class="badge">Los Angeles Times</span></li><li><a href="https://news.google.com/rss/articles/CBMixwFBVV95cUxQTUJsWmNTbENnUDQ0cjFIamxlM0ZydG1BbXNkR1pIRk5ObDBXNFY4Z3FXZG8zMDFJeXpUU0hQSmFIcHlXVUwzc2QtZndxVU1RV3NSR29DcVNuYzNjcklVaG9Gc1hxSGsxd0N5N3lXa3R4SkVyb3JFQzRQWERPWlN5d3lIaVZNUzNMSU1hUUQwWTZRQ1N5N0hVazNOaGVLdk1yYzIwaVpOV3BUZkdmWWdCNmR2SE9qcTV4SHA0TXFyMjB6YlV1eEFB?oc=5" target="_blank" rel="noopener noreferrer">Anthropic stock is off to the best start of any giant US IPO since 1999</a><span class="badge">Yahoo Finance</span></li><li><a href="https://news.google.com/rss/articles/CBMimAFBVV95cUxPeEFGMW1Ec3NVTzAyU3p0SGZGcW9mT0k5bERabS0tU1ZUaEd6c1VyWmNXSkxBdUFRbFA0R1hMY2N0a2pieEN3WkFxTEF2cF9QSmI2U1BDNlVCZ3RnSHpOTkZ1NUpsNml4TmNmSEtYR0VHRzFNaEozUzJpMVBsME93SWdHdkRRV0o2aV9rdjh3ZDM2WU5wVzdfNA?oc=5" target="_blank" rel="noopener noreferrer">OpenAI&#x27;s coding chief spoofs Anthropic apology to trumpet ChatGPT and Codex</a><span class="badge">Business Insider</span></li><li><a href="https://news.google.com/rss/articles/CBMie0FVX3lxTFBKMDhIZ3g5SW9RdmFCSHBWTFFPZ1k5dTlSUHBGVFR2VWc4bXhHRUpISUg3TDZjc2VWeWllNVlPeVA5b3RaaDRKOWRIV29pdXlyVlJRcWNzaVNmQXhYckhEVWFVY0h5YlNKYkJrVDZzNFpRVTBxUGdXRXBFRQ?oc=5" target="_blank" rel="noopener noreferrer">Anthropic Also Faced Cyberattack Similar to One That Led to Google’s Gemini 4 Code Theft</a><span class="badge">The Hacker News</span></li><li><a href="https://news.google.com/rss/articles/CBMif0FVX3lxTE5IV1Axa2FhajBCRnZWOHVlaTdOaGZnU1hObFpWYkZ3dlQzY2RmYXdBcDRjYmFBc3drSWVFWkdzS0gxZlpKbmJZeWpyN2RNVUZRYlJXazdoLUVhRmN2WFJuNGNza0dpaW5hVWk0N3U3VXZrWHlVMTNOWWNCUG1ZMzg?oc=5" target="_blank" rel="noopener noreferrer">Is Nvidia Stock a Buy Below $145?</a><span class="badge">The Motley Fool</span></li><li><a href="https://news.google.com/rss/articles/CBMi-AFBVV95cUxQUGFzdlZsU0YyYk80bzViRXdaazJISzNSd2o1STZWRWl1ekJoMmFMZE9iVEJYcjlXOXVjMEE1U3hQcHR6ZjRWbDkzT0o1bmJtN3p2dkVxMnVCOHZ6MFdiUjU1a1lLQXhDenVrLTJ6WWpnRGpOUHkzV3Y1Tk9JaTFBX2E5TkFqbTlUZkMtYTRISWtUWmRESXg4MTZGcm5zM0o5WlpjTGQ3cjgtVlNoZmpkczA2alFMdzdEaFFFbDFVU3c1WFhGTTN0aFU1SXhXTjlhVGdXU3NtNFZBaERVYm9POE5kX3NOdE1PR25adjduM1pybnBTRl83OQ?oc=5" target="_blank" rel="noopener noreferrer">Cathie Wood&#x27;s ARK Owns About 1.6 Million Anthropic Shares. Today the Stock Is Falling 7%, Cutting Into Its 34% One-Month Rally</a><span class="badge">24/7 Wall St.</span></li></ul>
+    </section>
+
+    <section class="card">
+      <h2>🔥 글로벌 핫토픽</h2>
+      <p class="note">X(트위터) 무료 대안: Google Trends(실시간 급상승) · Hacker News(테크/AI 인기글)</p>
+      <h3 class="subhead">한국 급상승 (Google Trends)</h3>
+      <ul class="trend-list"><li class="trend-item"><span class="rank">1</span><div class="trend-body"><div class="trend-head"><a href="https://it.chosun.com/news/articleView.html?idxno=3000000004270" target="_blank" rel="noopener noreferrer">넥슨</a><span class="traffic">100+</span></div><div class="trend-sub">[2027 it피플] 강대현 ‘던파’ 살리기, 이승면 투자 재편… 시험대 오른 넥슨 투톱</div></div></li><li class="trend-item"><span class="rank">2</span><div class="trend-body"><div class="trend-head"><a href="https://nypost.com/2026/12/31/lifestyle/is-costco-open-on-new-years-eve-store-hours-at-walmart-trader-joes-more-revealed/" target="_blank" rel="noopener noreferrer">new year&#x27;s day</a><span class="traffic">1000+</span></div><div class="trend-sub">Is Costco closed on New Year’s Eve? The grocery chains open today and tomorrow</div></div></li><li class="trend-item"><span class="rank">3</span><div class="trend-body"><div class="trend-head"><a href="https://www.yna.co.kr/view/AKR20270101008000034" target="_blank" rel="noopener noreferrer">새해 첫날</a><span class="traffic">200000+</span></div><div class="trend-sub">새해 첫날 매서운 한파…충청·전라·제주에는 많은 눈</div></div></li><li class="trend-item"><span class="rank">4</span><div class="trend-body"><div class="trend-head"><a href="https://science.ytn.co.kr/program/view.php?mcd=0082&amp;key=202612311101405958" target="_blank" rel="noopener noreferrer">주가</a><span class="traffic">2000+</span></div><div class="trend-sub">&quot;스페이스X, 앤트로픽 AI 도용했다가 적발&quot;</div></div></li><li class="trend-item"><span class="rank">5</span><div class="trend-body"><div class="trend-head"><a href="https://www.mk.co.kr/news/hot-issues/12246671" target="_blank" rel="noopener noreferrer">멜론</a><span class="traffic">200+</span></div><div class="trend-sub">음원 차트 돌풍 ‘천강’ 김설현 “아직도 민희에서 벗어나지 못해” 종영 소감</div></div></li><li class="trend-item"><span class="rank">6</span><div class="trend-body"><div class="trend-head"><a href="https://trends.google.com/trending/rss?geo=KR" target="_blank" rel="noopener noreferrer">이상미</a><span class="traffic">1000+</span></div></div></li><li class="trend-item"><span class="rank">7</span><div class="trend-body"><div class="trend-head"><a href="https://www.chosun.com/culture-life/culture_general/2026/12/31/BRFKYP5WA5AVFDDN7UTPP7OLQU/" target="_blank" rel="noopener noreferrer">이찬원</a><span class="traffic">200+</span></div><div class="trend-sub">마스터 예심 眞에 권태하... 장르 파괴 &quot;국보급 목소리&quot;</div></div></li></ul>
+      <h3 class="subhead">미국 급상승 (Google Trends)</h3>
+      <ul class="trend-list"><li class="trend-item"><span class="rank">1</span><div class="trend-body"><div class="trend-head"><a href="https://www.nytimes.com/athletic/7895192/2026/12/29/pascal-siakam-pacers-trade-talk/" target="_blank" rel="noopener noreferrer">pascal siakam</a><span class="traffic">200+</span></div><div class="trend-sub">What I’m hearing on Pacers’ Pascal Siakam predicament and other NBA trade talk - The Athletic</div></div></li><li class="trend-item"><span class="rank">2</span><div class="trend-body"><div class="trend-head"><a href="https://www.axios.com/2026/12/31/ai-hacking-cyber-emergency-states-virginia" target="_blank" rel="noopener noreferrer">cyber threats emergency virginia</a><span class="traffic">1000+</span></div><div class="trend-sub">Virginia is the 5th state this month to declare a cyber emergency</div></div></li><li class="trend-item"><span class="rank">3</span><div class="trend-body"><div class="trend-head"><a href="https://dailyiowan.com/2026/12/30/guide-to-postseason-big-ten-football-2/" target="_blank" rel="noopener noreferrer">big ten vs sec bowl games 2026</a><span class="traffic">200+</span></div><div class="trend-sub">Guide to Postseason Big Ten football</div></div></li><li class="trend-item"><span class="rank">4</span><div class="trend-body"><div class="trend-head"><a href="https://behindthebuckpass.com/detroit-bucks-solve-tyler-herro-dilemma" target="_blank" rel="noopener noreferrer">tyler herro</a><span class="traffic">200+</span></div><div class="trend-sub">Detroit could help Bucks solve their Tyler Herro dilemma</div></div></li><li class="trend-item"><span class="rank">5</span><div class="trend-body"><div class="trend-head"><a href="https://247sports.com/college/wisconsin/article/live-from-orlando-citrus-bowl-coverage-12-31-295057825/" target="_blank" rel="noopener noreferrer">wisconsin football</a><span class="traffic">200+</span></div><div class="trend-sub">Live from Orlando: Citrus Bowl Coverage 12-31</div></div></li><li class="trend-item"><span class="rank">6</span><div class="trend-body"><div class="trend-head"><a href="https://www.forbes.com/sites/jamiecartereurope/2026/12/31/northern-lights-alert-12-states-may-see-aurora-tonight-as-2027-begins/" target="_blank" rel="noopener noreferrer">aurora forecast</a><span class="traffic">500+</span></div><div class="trend-sub">Northern Lights Alert: 12 States May See Aurora Tonight As 2027 Begins</div></div></li><li class="trend-item"><span class="rank">7</span><div class="trend-body"><div class="trend-head"><a href="https://airalamo.com/carter-bryant-can-t-lose-two-way-rhythm-once-spurs-roster-returns-to-full-health" target="_blank" rel="noopener noreferrer">carter bryant</a><span class="traffic">500+</span></div><div class="trend-sub">Carter Bryant can&#x27;t lose two-way rhythm once Spurs&#x27; roster returns to full health</div></div></li></ul>
+      <h3 class="subhead">Hacker News 인기글</h3>
+      <ul class="news-list"><li><a href="https://spacexsi.com/news/grok-5" target="_blank" rel="noopener noreferrer">Grok 5</a><br><a class="hn-meta" href="https://news.ycombinator.com/item?id=51138528" target="_blank" rel="noopener noreferrer">▲ 106 · 댓글 57</a></li><li><a href="https://river.ai/river-1-base" target="_blank" rel="noopener noreferrer">River-1-Base: 2.66T-parameter open-weight model</a><br><a class="hn-meta" href="https://news.ycombinator.com/item?id=51136885" target="_blank" rel="noopener noreferrer">▲ 197 · 댓글 44</a></li><li><a href="https://github.com/DavidBellamy/claude-sift-beacon-evidence" target="_blank" rel="noopener noreferrer">Claude Sift Beacon Evidence</a><br><a class="hn-meta" href="https://news.ycombinator.com/item?id=51134890" target="_blank" rel="noopener noreferrer">▲ 406 · 댓글 491</a></li><li><a href="https://mooth.ai/blog/chatgpt-desktop-privacy-switch-bypass" target="_blank" rel="noopener noreferrer">ChatGPT Desktop uploads local code with training and analytics off</a><br><a class="hn-meta" href="https://news.ycombinator.com/item?id=51133672" target="_blank" rel="noopener noreferrer">▲ 1143 · 댓글 400</a></li><li><a href="https://orlp.net/blog/anchorsort/" target="_blank" rel="noopener noreferrer">Anchorsort: Simple Stable In-Place O(n log n) Sorting</a><br><a class="hn-meta" href="https://news.ycombinator.com/item?id=51137522" target="_blank" rel="noopener noreferrer">▲ 40 · 댓글 7</a></li><li><a href="https://www.csb.gov/assets/1/20/dow_investigation_report-final_(002).pdf" target="_blank" rel="noopener noreferrer">Explosions, Fires, and Toxic Ethylene Oxide Release at Dow Louisiana [pdf]</a><br><a class="hn-meta" href="https://news.ycombinator.com/item?id=51138194" target="_blank" rel="noopener noreferrer">▲ 12 · 댓글 3</a></li><li><a href="https://nimony.org/version_6_0_0.html" target="_blank" rel="noopener noreferrer">Nimony 6.0.0 – The final evolution of Nim</a><br><a class="hn-meta" href="https://news.ycombinator.com/item?id=51135159" target="_blank" rel="noopener noreferrer">▲ 110 · 댓글 29</a></li><li><a href="https://keithbradnam.com/posts/humans-will-walk-on-the-moon-again-before-hs2-is-finished" target="_blank" rel="noopener noreferrer">Humans will walk on the Moon again before HS2 is finished</a><br><a class="hn-meta" href="https://news.ycombinator.com/item?id=51137603" target="_blank" rel="noopener noreferrer">▲ 30 · 댓글 12</a></li></ul>
+    </section>
+
+    <section class="card">
+      <h2>📰 주요 뉴스</h2>
+      <h3 class="subhead">한국 주요 뉴스</h3>
+      <ul class="news-list"><li><a href="https://news.google.com/rss/articles/CBMid0FVX3lxTE5SQ3VXM3lIRU1wN3Y1dlpFMTVLS3ZSV2hZUWVjN3ZxbWxUNXBCRHB6cXFmT3daRVVuci1pcWNuOHZSUVExSmNCR1cyYm41MEstWllZLWJMU1RRUVdDRFZ4c01JWHVSeERsYVh3WldHbFVxM25JbEpr0gFmQVVfeXFMTmMxYmd2QS1sQ05tbHB3bG5wUDdWREYtaDJJM3BycTIzVDYtZFBNRkFxLVEzQnJnTlc1T2dGUmxnMHJUMzRYcHh3Vm1HdlE2QnpwdW94VUd4MU5nSWhZWXVqTUZTbnNn?oc=5" target="_blank" rel="noopener noreferrer">‘치킨게임’ 여야, 4시간 남기고…5개 법안 일몰 면해</a><span class="badge">동아일보</span></li><li><a href="https://news.google.com/rss/articles/CBMiZEFVX3lxTE11bTR0NG4tYjg2UTRnWE5Zem5fSWxpOXQyektxaTBTZk91VlF6OFhjdmhGQ2JSY3B3QWdqeUhYU1pySk9YZDhpVE9uQVJWU1hITkZ0bjV4WDl3RnRCZGJoMXJVcXM?oc=5" target="_blank" rel="noopener noreferrer">‘캄보디아 구금’ 경주시 공무원 등 한국인 2명, 18일 만에 석방</a><span class="badge">한겨레</span></li><li><a href="https://news.google.com/rss/articles/CBMikAFBVV95cUxNZ2FoSERFNmZrVzBzdlhyenlYb0hjNzZfS2FPdWV2bUNBN3h6VHcxb2hpZ01yUHlkRkxQZXZMc0xBeGJSQXpBNm9PRzdBWnl3WEdjNTBDY3hQRElZWmJGd3gzOTByYlEtQUdOUXdoeURxUTlPbXl2OWZLT19WeTl1QUx3bElxWURXamZDQUx3SFM?oc=5" target="_blank" rel="noopener noreferrer">&quot;3,2,1 새해 소원 이루리!&quot; 영하 15도 뚫고 광화문에 1만명</a><span class="badge">조선일보</span></li><li><a href="https://news.google.com/rss/articles/CBMickFVX3lxTE1yRHFZcUd0YndWYUVGUVN5MVVLUzI2c0tyV1ViNG0wNW9nTkYwTzk0S2tiWHZvS1VUemhFMEhSdng3NW5jSmdXSmp0U3Q5dlYzeHQzcXFEd0RtbWdHOE8xNjdTaG9RbVNDejJDaGdTcUNHdw?oc=5" target="_blank" rel="noopener noreferrer">[단독] 학생총회, 줄어든 여성 목소리…12·3 내란 땐 35%, 지금은 11%</a><span class="badge">한겨레</span></li><li><a href="https://news.google.com/rss/articles/CBMiekFVX3lxTFBXZVZEVjJuRmhWZ2Y1cFRoTzdMWE4tMExXQU5Sa2tCUlZRMDhmRUE3czRJS1BzSnJVazJ3Qk04MWxJOHZENWk3eWJZUzI2Zm5yNU9YemVvQ0hQNlM3Y2NhV3YzeHhIeXh4OF9XZWlaTFFsSFJadDBDX3RB0gF6QVVfeXFMUFFRdVM5LS1QeTJjMEQ3N2s2eVZIYXRka09WUWo1SEJ3MF9PQlhnRTZCTEl3MklEbnpmdzlIVnlLWUh3YTlMRVhSMXV5WDQtdGNXZzZFTGN2QnFORGtldEZxOC1YU25VRmxsVTVqY0hFRC16a1pqOFhGN0E?oc=5" target="_blank" rel="noopener noreferrer">李 &quot;부부싸움 한다고 살림 때려부수나&quot;‥일몰법안 처리 촉구</a><span class="badge">MBC 뉴스</span></li><li><a href="https://news.google.com/rss/articles/CBMiW0FVX3lxTE4wbDcwdk9pbzEwWGZGV3pPSHphTVZrNWZ2R3dIRXZySGNPYVFYOTdmMV9jYTl6a2hndGEzWVY2UjBHeHZxOW5kOTRxM296bHJPbXVFRFcyX0t6SHM?oc=5" target="_blank" rel="noopener noreferrer">서울 낮 영하 8도…새해 첫날 종일 한파</a><span class="badge">KBS 뉴스</span></li><li><a href="https://news.google.com/rss/articles/CBMiVEFVX3lxTE5Za0lMMmZGa1R3b01VZGs1VTdVWDUtZTk3NEdlWUl4VFVkd2hqRnpNQXViRkFGTHV3czU0TzYxRElZRjNsZDMtSGNQSGdreVVVM3BMWQ?oc=5" target="_blank" rel="noopener noreferrer">파혼 통보한 약혼남 살해…‘경동맥 어디인지’ 검색했다</a><span class="badge">JTBC</span></li><li><a href="https://news.google.com/rss/articles/CBMiW0FVX3lxTE5PNzdaaS1fWlR5VlhsTkJmNjNEMFNqaTNuZXRocFR2VTYxaHRSRkJJOEcwUHk0SkNHUmRCRm5rRjFMUXdUOU43eDBDaFF6Zlg1OFJwQm8xRnc0aUE?oc=5" target="_blank" rel="noopener noreferrer">경찰 ‘한국은행 보복 이전설’ 주장한 유튜버 내사 착수</a><span class="badge">KBS 뉴스</span></li></ul>
+      <h3 class="subhead">세계 주요 뉴스</h3>
+      <ul class="news-list"><li><a href="https://news.google.com/rss/articles/CBMipgFBVV95cUxOaDczQ245N3ZKVEdJQ0VmX29Mck9zQU9iV1A3LXdNZVRaSWR0aEFNYVJJVDNiVFdnM3ZzVHQtMDd1MVN0ZkE5dlNzUmtHZWRTd05IeWllVFYwbjBQX0hMdlRwd1JXcFAwSm9YcEM5bXh5TUlzczItVTJtYy1Sc1RkT2ROai1IOHRkUXJ3UUhBYW11WXY4R1NtWl82WGxacHZIWDdRY1VB?oc=5" target="_blank" rel="noopener noreferrer">PHOTOS: World greets 2027 with spectacular fireworks and celebrations</a><span class="badge">PBS</span></li><li><a href="https://news.google.com/rss/articles/CBMijgFBVV95cUxOT25wQU9WczMyZ2Y1U0NPaGJLeDNiNzdRdTJQRmZfQUpFdmJ4Nk9LUnFmTFlha29iQkxKaUJ2b09oN2VtUkZUSGRUYk03aDEyQXc3aHJMSEpOY1dkengwSVZOTGJiRWptaWtxenJhUUdPOUFkdnJ4MHJWR1hxSlRIWDA2T3NMVTJPZF9DdXV3?oc=5" target="_blank" rel="noopener noreferrer">Xi calls on more people in Taiwan to join the ‘reunification’ cause in New Year message</a><span class="badge">AP News</span></li><li><a href="https://news.google.com/rss/articles/CBMirAFBVV95cUxOM1d3UVpVZzBESDlqQXc3eFY4Wm1YZV9sa3pFU1pKbEh1RlBzeXBOWktwVjg4T2t6bjBTRmZINU81dG5Ud3J3Y0dkTFhQejBWSXpuY3RwZnhzZGdZQjZTdldvV3BZYkVKZjZOdGNyVFBYOHhRc2dsZU1RclNnSFVBYk04ZHE4cTNUTWdURHFWNnFzQ2tpVUtLUWRhWkFUX25vRVlVUXdPN0Vla0Ja?oc=5" target="_blank" rel="noopener noreferrer">Ukraine touts 2026 battlefield gains as Russian advance stalls</a><span class="badge">Reuters</span></li><li><a href="https://news.google.com/rss/articles/CBMikAFBVV95cUxOYnpkYjI2RnZVUGZHanFrVlhfbGlVMVdaQkRVLTF0TFVZRjlUR1pMc0dOWkpoeFYxLXhVUjhFRmJiM1ZIaF9sWmFfUUpKajFFbm5fTDA5cWlQbm9TckU5c2lTbUZtZ0tXQ3hVdDM2a1FrWU1PSFZhX1hxSHZJOGM1bFNtZGFEWDl5TjZKUVJ5ZUHSAZABQVVfeXFMTjhNd2Eyd0wtQlRNNTFtLTlmWlhlblhVcUk3NjhNTTZtWTdIeUlkZl9KYVJoUDgyUy02b0Y0TDNBU0RlQ2VBYXBia3h1OFNSa1AyTjNnRUJxVkhCbGtVWlVXSnloMHNSRk43aW5TT05JMl9nSmREbGxzRm5JTmI3bkJGTWZpT1NETDNQSTY4Mjlr?oc=5" target="_blank" rel="noopener noreferrer">&#x27;Germany sticks together&#x27; says Chancellor Friedrich Merz in New Year&#x27;s address</a><span class="badge">DW.com</span></li><li><a href="https://news.google.com/rss/articles/CBMiqgFBVV95cUxNOHRoUk5adXBIMk9jVGRJcGtreW1tRUJBeWNDMUlpdUV4WHRhTTVIcThqNjEyX251Tldta1ZudzdGdUFpTXJQbzdxdG5RRFBoMjRMLTYtcnFOekEzTXpianQ3OTgwQWlSblEwYUU0QzZxSldMbFJIU3ExODRsZ1lwaXI2cTg1SFlOWU1VWm1NRUIwdW4xLW9PU05rRG03Y1JlVWJQWFppNDVYZ9IBrwFBVV95cUxNeHNuOXBZSDgtNWpXaXg5REhLMFRCSjhMbEdTX3FXOFdRaUZURlRYLWJFWGJ0OEJONm5mMmY3c0lQMWwwYWpLNFNQUmtjUWdFTjBKNTVlczJqZGRpZ2tRT0pNM19qZVZ3N2RjZ0UydTlST193VDE3bm1JSVB4czFxMzlBd0d0WTJraVRHNm52M3ZhODREbk9NV0cxclNOMlMxbmlsZW5IZTJXcGtjTzZV?oc=5" target="_blank" rel="noopener noreferrer">At least 65 dead as avalanche hits village in Indian-administered Kashmir</a><span class="badge">Al Jazeera</span></li><li><a href="https://news.google.com/rss/articles/CBMilwFBVV95cUxQMnBkcjdyQmZkV1lIU3Nhbmd1ZDNuMUVGOWJPam04U2lfOWNLc2xTLUo0NWgyNnZiSGdKT1hIZURGRXhiR25oZmhVQWdibXRybG9CYXJ1WVZKdlE4bENZdVo4N0dFdVlBQl9ZODB3MU13dEVtdUxoRTQzd1dXTXlZaDc1WFl6dEZaVGh4QmFBMzlkQ0JUZkln?oc=5" target="_blank" rel="noopener noreferrer">Prominent drug trafficker on the run after court blunder forces his release from high-security prison in France</a><span class="badge">CBS News</span></li><li><a href="https://news.google.com/rss/articles/CBMif0FVX3lxTE9wc29YWG4yUEpRcVpDTWpDdkhLNDgzUlpHNWV6OW5jd2k2UGV5MXktMV9yUzZBekRsbmVGWnJsbUNuYXJfU2JUajdYQ1R2Yzl0VTZHSWR5RmJ6Y0JyRkZlQ253SDVZU3lITzB5VHFPeGl2ZTk3SEc0V2VlLXNsUnM?oc=5" target="_blank" rel="noopener noreferrer">Military plane crashes into building in Ecuador, killing at least 2 airmen</a><span class="badge">CBS News</span></li></ul>
+    </section>
+
+    
+        <section class="card">
+          <h2>지난 브리핑</h2>
+          <div class="archive-list"><a class="archive-chip" href="../index.html">최신으로</a><a class="archive-chip" href="2027-01-01.html">2027-01-01</a><a class="archive-chip" href="2026-12-31.html">2026-12-31</a><a class="archive-chip" href="2026-12-30.html">2026-12-30</a><a class="archive-chip" href="2026-12-29.html">2026-12-29</a><a class="archive-chip" href="2026-12-28.html">2026-12-28</a><a class="archive-chip" href="2026-12-27.html">2026-12-27</a><a class="archive-chip" href="2026-12-26.html">2026-12-26</a><a class="archive-chip" href="2026-12-25.html">2026-12-25</a><a class="archive-chip" href="2026-12-24.html">2026-12-24</a><a class="archive-chip" href="2026-12-23.html">2026-12-23</a><a class="archive-chip" href="2026-12-22.html">2026-12-22</a></div>
+        </section>
+        
+
+    <footer>
+      출처: Open-Meteo · Yahoo Finance · Google News · Google Trends · Hacker News
+    </footer>
+  </div>
+</body>
+</html>

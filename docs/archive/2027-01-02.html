@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>2027년 01월 02일 (토) 아침 브리핑</title>
+  <style>
+    :root {
+      --bg: #f4f6f9;
+      --card: #ffffff;
+      --text: #18202c;
+      --muted: #5d6a7e;
+      --border: #e5e9f0;
+      --accent: #2563eb;
+      --up: #d93025;
+      --down: #1a73e8;
+      --chip-bg: #eef2f7;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #0f141c;
+        --card: #18202c;
+        --text: #eef2f7;
+        --muted: #9aa7ba;
+        --border: #2a3444;
+        --accent: #60a5fa;
+        --up: #ff6b6b;
+        --down: #64b5f6;
+        --chip-bg: #232d3d;
+      }
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      padding: 16px 12px 40px;
+      background: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Pretendard", "Noto Sans KR", sans-serif;
+      line-height: 1.5;
+    }
+    .wrap {
+      max-width: 680px;
+      margin: 0 auto;
+    }
+    header {
+      padding: 8px 4px 16px;
+    }
+    header .eyebrow {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--accent);
+      letter-spacing: 0.04em;
+    }
+    header h1 {
+      margin: 4px 0 4px;
+      font-size: 24px;
+      letter-spacing: -0.02em;
+    }
+    header .meta {
+      font-size: 12px;
+      color: var(--muted);
+    }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 16px;
+      margin-bottom: 12px;
+    }
+    h2 {
+      margin: 0 0 12px;
+      font-size: 16px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .subhead {
+      margin: 14px 0 8px;
+      font-size: 13px;
+      color: var(--muted);
+      font-weight: 600;
+    }
+    .card > .subhead:first-of-type {
+      margin-top: 2px;
+    }
+    .weather-main {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      margin-bottom: 14px;
+    }
+    .weather-icon {
+      font-size: 42px;
+      line-height: 1;
+    }
+    .weather-temp {
+      font-size: 26px;
+      font-weight: 800;
+    }
+    .weather-desc {
+      font-size: 15px;
+      font-weight: 600;
+      color: var(--muted);
+      margin-left: 4px;
+    }
+    .weather-sub {
+      font-size: 13px;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+    .weather-metrics {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 6px;
+      text-align: center;
+      background: var(--chip-bg);
+      padding: 10px 6px;
+      border-radius: 10px;
+    }
+    .weather-metrics span {
+      display: block;
+      font-size: 11px;
+      color: var(--muted);
+    }
+    .weather-metrics strong {
+      display: block;
+      font-size: 13px;
+      margin-top: 2px;
+    }
+    .quote-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
+    }
+    .quote-tile {
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 12px;
+    }
+    .q-name {
+      font-size: 12px;
+      color: var(--muted);
+      margin-bottom: 4px;
+    }
+    .q-date {
+      font-size: 11px;
+      opacity: 0.75;
+    }
+    .q-price {
+      font-size: 17px;
+      font-weight: 700;
+    }
+    .q-chg {
+      font-size: 13px;
+      font-weight: 600;
+      margin-top: 2px;
+    }
+    .up { color: var(--up); }
+    .down { color: var(--down); }
+    .flat { color: var(--muted); }
+    .news-list, .trend-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+    .news-list li {
+      padding: 9px 0;
+      border-bottom: 1px solid var(--border);
+      font-size: 14px;
+    }
+    .news-list li:last-child, .trend-list li:last-child {
+      border-bottom: none;
+      padding-bottom: 2px;
+    }
+    a {
+      color: var(--text);
+      text-decoration: none;
+    }
+    a:hover {
+      color: var(--accent);
+      text-decoration: underline;
+    }
+    .badge {
+      display: inline-block;
+      margin-left: 6px;
+      padding: 1px 6px;
+      font-size: 11px;
+      color: var(--muted);
+      background: var(--chip-bg);
+      border-radius: 999px;
+      vertical-align: middle;
+    }
+    .hn-meta {
+      font-size: 12px;
+      color: var(--muted);
+    }
+    .trend-item {
+      display: flex;
+      gap: 10px;
+      padding: 8px 0;
+      border-bottom: 1px solid var(--border);
+      align-items: flex-start;
+    }
+    .rank {
+      width: 22px;
+      height: 22px;
+      border-radius: 6px;
+      background: var(--chip-bg);
+      color: var(--accent);
+      font-size: 12px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      margin-top: 1px;
+    }
+    .trend-body { flex: 1; min-width: 0; }
+    .trend-head { font-size: 14px; font-weight: 600; }
+    .traffic {
+      margin-left: 6px;
+      font-size: 11px;
+      font-weight: 500;
+      color: var(--muted);
+    }
+    .trend-sub {
+      font-size: 12px;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+    .empty {
+      font-size: 13px;
+      color: var(--muted);
+      margin: 4px 0;
+    }
+    .note {
+      font-size: 11px;
+      color: var(--muted);
+      margin: -6px 0 10px;
+    }
+    .archive-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    .archive-chip {
+      font-size: 12px;
+      padding: 5px 10px;
+      border-radius: 999px;
+      background: var(--chip-bg);
+      color: var(--text);
+    }
+    footer {
+      text-align: center;
+      font-size: 11px;
+      color: var(--muted);
+      margin-top: 18px;
+    }
+    @media (max-width: 420px) {
+      .weather-metrics { grid-template-columns: repeat(3, 1fr); }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div class="eyebrow">MORNING BRIEFING</div>
+      <h1>2027년 01월 02일 (토)</h1>
+      <div class="meta">생성 시각: 2027-01-02 06:06 KST · 지역: 양산</div>
+    </header>
+
+    <section class="card">
+      <h2>🌤️ 양산 날씨</h2>
+      
+        <div class="weather-main">
+          <div class="weather-icon">🌤️</div>
+          <div>
+            <div class="weather-temp">-6°C <span class="weather-desc">대체로 맑음</span></div>
+            <div class="weather-sub">오늘 흐림 · 최저 -8° / 최고 2° · 체감 -10°</div>
+          </div>
+        </div>
+        <div class="weather-metrics">
+          <div><span>강수확률</span><strong>0%</strong></div>
+          <div><span>습도</span><strong>76%</strong></div>
+          <div><span>바람</span><strong>3.9 m/s</strong></div>
+          <div><span>미세먼지</span><strong>좋음</strong></div>
+          <div><span>초미세</span><strong>좋음</strong></div>
+        </div>
+        
+    </section>
+
+    <section class="card">
+      <h2>📈 주식시장 시황</h2>
+      <p class="note">Yahoo Finance 기준 최근 거래일 종가 (괄호 안은 기준 날짜)</p>
+      <h3 class="subhead">국내 증시</h3><div class="quote-grid"><div class="quote-tile"><div class="q-name">코스피 <span class="q-date">12/30</span></div><div class="q-price">5,177.80</div><div class="q-chg down">▼ 1.16%</div></div><div class="quote-tile"><div class="q-name">코스닥 <span class="q-date">12/30</span></div><div class="q-price">779.11</div><div class="q-chg up">▲ 2.27%</div></div></div>
+<h3 class="subhead">미국 증시</h3><div class="quote-grid"><div class="quote-tile"><div class="q-name">S&amp;P 500 <span class="q-date">01/01</span></div><div class="q-price">7,265.61</div><div class="q-chg down">▼ 0.90%</div></div><div class="quote-tile"><div class="q-name">나스닥 <span class="q-date">01/01</span></div><div class="q-price">24,493.17</div><div class="q-chg down">▼ 0.96%</div></div><div class="quote-tile"><div class="q-name">다우존스 <span class="q-date">01/01</span></div><div class="q-price">49,520.78</div><div class="q-chg down">▼ 0.88%</div></div><div class="quote-tile"><div class="q-name">필라델피아 반도체 <span class="q-date">01/01</span></div><div class="q-price">9,339.92</div><div class="q-chg down">▼ 1.60%</div></div></div>
+<h3 class="subhead">환율 · 코인</h3><div class="quote-grid"><div class="quote-tile"><div class="q-name">원/달러 <span class="q-date">01/01</span></div><div class="q-price">1,326.8원</div><div class="q-chg down">▼ 0.51%</div></div><div class="quote-tile"><div class="q-name">비트코인 <span class="q-date">01/02</span></div><div class="q-price">$48,726</div><div class="q-chg down">▼ 1.21%</div></div></div>
+    </section>
+
+    <section class="card">
+      <h2>🤖 AI 뉴스</h2>
+      <h3 class="subhead">국내 AI</h3>
+      <p class="empty">가져온 기사가 없습니다.</p>
+      <h3 class="subhead">글로벌 AI</h3>
+      <p class="empty">가져온 기사가 없습니다.</p>
+    </section>
+
+    <section class="card">
+      <h2>🔥 글로벌 핫토픽</h2>
+      <p class="note">X(트위터) 무료 대안: Google Trends(실시간 급상승) · Hacker News(테크/AI 인기글)</p>
+      <h3 class="subhead">한국 급상승 (Google Trends)</h3>
+      <ul class="trend-list"><li class="trend-item"><span class="rank">1</span><div class="trend-body"><div class="trend-head"><a href="https://m.dongqiudi.com/ko/article/100114482" target="_blank" rel="noopener noreferrer">리즈 유나이티드 대 에버턴</a><span class="traffic">1000+</span></div><div class="trend-sub">프리미어리그: 크리스 서튼, 데이비드 모예스 지지하지만 리즈 유나이티드 1-0 에버튼 예상</div></div></li><li class="trend-item"><span class="rank">2</span><div class="trend-body"><div class="trend-head"><a href="https://www.khan.co.kr/article/202701012316001" target="_blank" rel="noopener noreferrer">서울역</a><span class="traffic">10000+</span></div><div class="trend-sub">[속보] 서울역 진입하던 KTX, 선로 무단진입자와 접촉해 정차···1명 병원 이송</div></div></li><li class="trend-item"><span class="rank">3</span><div class="trend-body"><div class="trend-head"><a href="https://imnews.imbc.com/replay/2026/nwdesk/article/10004320_37004.html" target="_blank" rel="noopener noreferrer">엄지성</a><span class="traffic">1000+</span></div><div class="trend-sub">[스포츠 영상] 물오른 엄지성‥&#x27;돌파도 예술, 슈팅도 예술!&#x27;</div></div></li><li class="trend-item"><span class="rank">4</span><div class="trend-body"><div class="trend-head"><a href="https://www.yna.co.kr/view/AKR20261230142200056" target="_blank" rel="noopener noreferrer">종합병원</a><span class="traffic">500+</span></div><div class="trend-sub">[줌in제주] 제주 첫 상급종합병원…새해부터 병원 이용 어떻게 달라지나</div></div></li><li class="trend-item"><span class="rank">5</span><div class="trend-body"><div class="trend-head"><a href="https://www.donga.com/news/Culture/article/all/20261231/135297041/1" target="_blank" rel="noopener noreferrer">롯데하이마트</a><span class="traffic">500+</span></div><div class="trend-sub">삼성스토어 모바일, ‘삼세페’ 맞춰 트레이더스 20개점 동시 오픈</div></div></li><li class="trend-item"><span class="rank">6</span><div class="trend-body"><div class="trend-head"><a href="https://news.jkn.co.kr/editions/english/post/1220745" target="_blank" rel="noopener noreferrer">al-nassr vs al-hilal</a><span class="traffic">500+</span></div><div class="trend-sub">Al-Nassr Hosts Al-Hilal in Crucial Riyadh Derby as Saudi Title Race Tightens</div></div></li><li class="trend-item"><span class="rank">7</span><div class="trend-body"><div class="trend-head"><a href="https://www.gukjenews.com/news/articleView.html?idxno=3798865" target="_blank" rel="noopener noreferrer">알나스르 대 알힐랄</a><span class="traffic">1000+</span></div><div class="trend-sub">[사우디 리그] 호날두, 슈팅으로 워밍업</div></div></li></ul>
+      <h3 class="subhead">미국 급상승 (Google Trends)</h3>
+      <ul class="trend-list"><li class="trend-item"><span class="rank">1</span><div class="trend-body"><div class="trend-head"><a href="https://www.foxsports.com/stories/college-football/2026-27-cfp-first-round-odds-lines-spreads-what-know-all-4-games" target="_blank" rel="noopener noreferrer">college football playoffs bracket</a><span class="traffic">5000+</span></div><div class="trend-sub">2026-27 CFP First-Round Odds: Results For All 4 Games</div></div></li><li class="trend-item"><span class="rank">2</span><div class="trend-body"><div class="trend-head"><a href="https://texaslonghorns.com/news/2026/12/31/womens-basketball-no-3-womens-basketball-wins-sec-opener-70-50-at-georgia" target="_blank" rel="noopener noreferrer">who did georgia lose to</a><span class="traffic">200+</span></div><div class="trend-sub">No. 3 Women’s Basketball wins SEC opener, 70-50, at Georgia</div></div></li><li class="trend-item"><span class="rank">3</span><div class="trend-body"><div class="trend-head"><a href="https://www.espn.com/nfl/story/_/id/50939357/lions-rb-jahmyr-gibbs-good-go-vs-bears-says-campbell" target="_blank" rel="noopener noreferrer">detroit lions injury report</a><span class="traffic">500+</span></div><div class="trend-sub">Lions RB Jahmyr Gibbs (ankle) &#x27;good to go&#x27; vs. Bears, coach Dan Campbell says</div></div></li><li class="trend-item"><span class="rank">4</span><div class="trend-body"><div class="trend-head"><a href="https://www.espn.com/nfl/story/_/id/50910070/nfl-playoff-picture-2026-clinching-scenarios-week-17" target="_blank" rel="noopener noreferrer">playoff bracket</a><span class="traffic">2000+</span></div><div class="trend-sub">NFL Week 17 playoff picture: Clinching scenarios for postseason spots, divisions</div></div></li><li class="trend-item"><span class="rank">5</span><div class="trend-body"><div class="trend-head"><a href="https://www.koat.com/article/deb-haaland-inauguration-joe-biden/74827065" target="_blank" rel="noopener noreferrer">deb haaland</a><span class="traffic">200+</span></div><div class="trend-sub">Joe and Jill Biden attending inauguration of Deb Haaland</div></div></li><li class="trend-item"><span class="rank">6</span><div class="trend-body"><div class="trend-head"><a href="https://www.espn.com/college-football/story/_/id/50902635/west-virginia-star-qb-michael-hawkins-jr-return-2027" target="_blank" rel="noopener noreferrer">heisman trophy</a><span class="traffic">200+</span></div><div class="trend-sub">West Virginia star quarterback Michael Hawkins Jr. announces he&#x27;ll return in 2027</div></div></li><li class="trend-item"><span class="rank">7</span><div class="trend-body"><div class="trend-head"><a href="https://bleacherreport.com/articles/25551816-new-cowboys-rumors-bill-belichick-mike-tomlin-potential-hc-targets-amid-schottenheimer-buzz" target="_blank" rel="noopener noreferrer">dick vitale</a><span class="traffic">1000+</span></div><div class="trend-sub">New Cowboys Rumors on Bill Belichick, Mike Tomlin, Potential HC Targets Amid Schottenheimer Buzz</div></div></li></ul>
+      <h3 class="subhead">Hacker News 인기글</h3>
+      <ul class="news-list"><li><a href="https://microsoft.github.io/TRELLIS.3/" target="_blank" rel="noopener noreferrer">TRELLIS.3</a><br><a class="hn-meta" href="https://news.ycombinator.com/item?id=51148915" target="_blank" rel="noopener noreferrer">▲ 424 · 댓글 133</a></li><li><a href="https://ooopsie.dev/#program=sum-array" target="_blank" rel="noopener noreferrer">OoOpsie: A new project from Matt Godbolt</a><br><a class="hn-meta" href="https://news.ycombinator.com/item?id=51150192" target="_blank" rel="noopener noreferrer">▲ 246 · 댓글 60</a></li><li><a href="https://news.ycombinator.com/item?id=51150413" target="_blank" rel="noopener noreferrer">Tell HN: Travis CI shutting down by July 2027</a><br><a class="hn-meta" href="https://news.ycombinator.com/item?id=51150413" target="_blank" rel="noopener noreferrer">▲ 179 · 댓글 39</a></li><li><a href="https://charemza.name/blog/posts/development/tips/subdomains-of-localhost/" target="_blank" rel="noopener noreferrer">localhost has automatic subdomains</a><br><a class="hn-meta" href="https://news.ycombinator.com/item?id=51146184" target="_blank" rel="noopener noreferrer">▲ 740 · 댓글 165</a></li><li><a href="https://codemanship.wordpress.com/2027/01/01/what-if-the-bottleneck-is-software-demand-not-supply/" target="_blank" rel="noopener noreferrer">What if the bottleneck is software demand, not supply?</a><br><a class="hn-meta" href="https://news.ycombinator.com/item?id=51147917" target="_blank" rel="noopener noreferrer">▲ 280 · 댓글 300</a></li><li><a href="https://fil-c.org/legacy_capability_models" target="_blank" rel="noopener noreferrer">Fil-C&#x27;s Legacy Capability Models</a><br><a class="hn-meta" href="https://news.ycombinator.com/item?id=51151467" target="_blank" rel="noopener noreferrer">▲ 23 · 댓글 1</a></li><li><a href="https://www.lesswrong.com/posts/3YpwxujY8wJmrtRgo/newer-claude-seems-more-willing-to-implement-user-tracking" target="_blank" rel="noopener noreferrer">Newer Claude seems more willing to implement user tracking</a><br><a class="hn-meta" href="https://news.ycombinator.com/item?id=51148557" target="_blank" rel="noopener noreferrer">▲ 183 · 댓글 53</a></li><li><a href="https://shellzine.net/chongqing-on-cyberpunk-35mm/" target="_blank" rel="noopener noreferrer">Chongqing on Cyberpunk 35mm</a><br><a class="hn-meta" href="https://news.ycombinator.com/item?id=51148479" target="_blank" rel="noopener noreferrer">▲ 160 · 댓글 36</a></li></ul>
+    </section>
+
+    <section class="card">
+      <h2>📰 주요 뉴스</h2>
+      <h3 class="subhead">한국 주요 뉴스</h3>
+      <p class="empty">가져온 기사가 없습니다.</p>
+      <h3 class="subhead">세계 주요 뉴스</h3>
+      <p class="empty">가져온 기사가 없습니다.</p>
+    </section>
+
+    
+        <section class="card">
+          <h2>지난 브리핑</h2>
+          <div class="archive-list"><a class="archive-chip" href="../index.html">최신으로</a><a class="archive-chip" href="2027-01-02.html">2027-01-02</a><a class="archive-chip" href="2027-01-01.html">2027-01-01</a><a class="archive-chip" href="2026-12-31.html">2026-12-31</a><a class="archive-chip" href="2026-12-30.html">2026-12-30</a><a class="archive-chip" href="2026-12-29.html">2026-12-29</a><a class="archive-chip" href="2026-12-28.html">2026-12-28</a><a class="archive-chip" href="2026-12-27.html">2026-12-27</a><a class="archive-chip" href="2026-12-26.html">2026-12-26</a><a class="archive-chip" href="2026-12-25.html">2026-12-25</a><a class="archive-chip" href="2026-12-24.html">2026-12-24</a><a class="archive-chip" href="2026-12-23.html">2026-12-23</a><a class="archive-chip" href="2026-12-22.html">2026-12-22</a></div>
+        </section>
+        
+
+    <footer>
+      출처: Open-Meteo · Yahoo Finance · Google News · Google Trends · Hacker News
+    </footer>
+  </div>
+</body>
+</html>
